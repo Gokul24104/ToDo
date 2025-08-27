@@ -1,0 +1,157 @@
+/* General page style */
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px;
+    margin: 0;
+    min-height: 100vh;
+}
+
+/* Inputs */
+#taskInput, #searchInput {
+    padding: 10px;
+    width: 250px;
+    margin: 10px;
+    border: 2px solid #333;
+    border-radius: 8px;
+    outline: none;
+    transition: all 0.2s ease;
+    font-size: 16px;
+}
+
+#taskInput:focus, #searchInput:focus {
+    border-color: #007BFF;
+    box-shadow: 0 0 8px rgba(0,123,255,0.6);
+}
+
+/* Add button */
+#addBtn {
+    padding: 10px 20px;
+    margin-left: 5px;
+    border: none;
+    border-radius: 8px;
+    background-color: #007BFF;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s;
+}
+
+#addBtn:hover {
+    background-color: #0056b3;
+    transform: scale(1.05);
+}
+
+/* Task container */
+#result {
+    margin-top: 20px;
+    width: 520px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    padding: 15px;
+    min-height: 100px;
+    font-size: 18px;
+}
+
+/* Individual task div */
+#result div {
+    padding: 8px 10px;
+    border-bottom: 1px solid #ddd;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#result div:last-child {
+    border-bottom: none;
+}
+
+#result div h1 {
+    font-size: 16px;
+    font-weight: normal;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#result div h1 input[type="checkbox"] {
+    transform: scale(1.2);
+    cursor: pointer;
+}
+
+/* Completed task style (checked) */
+#result div h1 input[type="checkbox"]:checked + text,
+#result div h1 input[type="checkbox"]:checked {
+    text-decoration: line-through;
+    opacity: 0.6;
+}
+
+/* Delete button inside task */
+#result div button {
+    background-color: crimson;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s;
+}
+
+#result div button:hover {
+    background-color: darkred;
+    transform: scale(1.05);
+}
+/* Highlight completed tasks */
+#result div h1:has(input[type="checkbox"]:checked) {
+    background-color: #d4ffd4; /* light green */
+    border-radius: 5px;
+    padding: 12px 15px;
+}
+/* Existing styles remain unchanged */
+
+/* Mobile responsiveness */
+@media (max-width: 600px) {
+    body {
+        padding: 20px;
+    }
+
+    #taskInput, #searchInput {
+        width: 100%;
+        margin: 8px 0;
+        font-size: 14px;
+    }
+
+    #addBtn {
+        width: 100%;
+        margin: 8px 0;
+        font-size: 14px;
+        padding: 8px;
+    }
+
+    #result {
+        width: 100%;
+        padding: 10px;
+        font-size: 16px;
+    }
+
+    #result div h1 {
+        font-size: 14px;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    #result div button {
+        padding: 4px 8px;
+        font-size: 12px;
+    }
+
+    /* Adjust completed highlight padding */
+    #result div h1:has(input[type="checkbox"]:checked) {
+        padding: 8px 10px;
+    }
+}
+
